@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Ojos - Detección en Tiempo Real</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>👁️ Monitor de Ojos</h1>
+            <p>Detección en tiempo real del estado de los ojos</p>
+        </header>
+
+        <main>
+            <div class="camera-section">
+                <div class="camera-container">
+                    <video id="video" autoplay muted playsinline></video>
+                    <div class="camera-overlay">
+                        <div class="detection-box" id="detectionBox"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="status-section">
+                <div class="status-card" id="statusCard">
+                    <div class="status-indicator" id="statusIndicator"></div>
+                    <div class="status-text">
+                        <h2 id="statusText">Iniciando...</h2>
+                        <p id="statusSubtext">Preparando detección</p>
+                    </div>
+                </div>
+
+                <div class="info-cards">
+                    <div class="info-card">
+                        <h3>Probabilidad</h3>
+                        <div class="probability-bar">
+                            <div class="probability-fill" id="probabilityFill"></div>
+                        </div>
+                        <span id="probabilityText">0%</span>
+                    </div>
+
+                    <div class="info-card">
+                        <h3>Tiempo Cerrado</h3>
+                        <div class="timer" id="timer">00:00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button id="startBtn" class="btn btn-primary">Iniciar Detección</button>
+                <button id="stopBtn" class="btn btn-secondary" disabled>Detener</button>
+                <button id="resetBtn" class="btn btn-warning">Reiniciar</button>
+                <button id="helpBtn" class="btn btn-info">Ayuda</button>
+            </div>
+
+            <div class="help-section" id="helpSection" style="display: none;">
+                <div class="help-content">
+                    <h3>🔧 Solución de Problemas</h3>
+                    <ul>
+                        <li><strong>Permisos de cámara:</strong> Asegúrate de permitir el acceso a la cámara cuando el navegador lo solicite</li>
+                        <li><strong>HTTPS/Localhost:</strong> 
+                            <ul style="margin-top: 5px; padding-left: 20px;">
+                                <li>Para desarrollo local: Usa <code>http://localhost</code> o <code>http://127.0.0.1</code></li>
+                                <li>Para producción: Debe ejecutarse en HTTPS</li>
+                                <li>Alternativa: Usa un servidor local como Live Server en VS Code</li>
+                            </ul>
+                        </li>
+                        <li><strong>Cámara ocupada:</strong> Cierra otras aplicaciones que puedan estar usando la cámara</li>
+                        <li><strong>Navegador:</strong> Usa Chrome, Firefox, Safari o Edge actualizados</li>
+                        <li><strong>Reiniciar:</strong> Si persisten los problemas, recarga la página</li>
+                    </ul>
+                    <button id="closeHelpBtn" class="btn btn-secondary">Cerrar</button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by Teachable Machine | Modelo: kSrNpki1c</p>
+        </footer>
+    </div>
+
+    <audio id="alarmSound" preload="auto">
+        <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg" type="audio/ogg">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
